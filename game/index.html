@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORTHLIGHT FREIGHT — Aurora Cargo</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #070b1e;
+    overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1c2a5e 0%, #070b1e 60%);
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    box-shadow: 0 0 60px rgba(64, 224, 208, 0.25), 0 18px 50px rgba(0, 0, 0, 0.6);
+    border-radius: 6px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  #fallback {
+    position: fixed;
+    left: 12px;
+    bottom: 10px;
+    color: #9fd8e8;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+    pointer-events: none;
+    text-shadow: 0 1px 3px #000;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Northlight Freight flight game"></canvas>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
