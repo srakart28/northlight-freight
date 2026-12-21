@@ -1,0 +1,178 @@
+// data-aircraft.js — the four freighters of the Northlight hangar, the five
+// snow strips they serve, and the weather presets contracts draw from.
+// Stats here are the real numbers the physics flies with: a skiplane that
+// stalls at 24 m/s really does, and the jet really does burn its tank dry.
+
+export const AIRCRAFT = [
+  {
+    id: 'ptarmigan',
+    name: 'PTARMIGAN S-1',
+    kind: 'single-prop skiplane',
+    blurb: 'Feather-light mail plane on skis. Lands on a frozen puddle, climbs like a startled bird.',
+    engines: 1,
+    gearType: 'skis',
+    maxSpeed: 62,
+    thrust: 7.5,
+    stallSpeed: 24,
+    rotateSpeed: 27,
+    rollRate: 1.25,
+    pitchRate: 0.62,
+    fuelCapacity: 100,
+    fuelBurn: 0.42,
+    cargoKg: 320,
+    wingspan: 11,
+    bodyColor: '#e8b23a',
+    accentColor: '#b83a2e',
+    trimColor: '#fff3d6',
+    reliability: 0.9,
+  },
+  {
+    id: 'kittiwake',
+    name: 'KITTIWAKE K-2',
+    kind: 'twin-engine cargo hauler',
+    blurb: 'The workhorse. Two props, a belly pod, and room for every crate the fjord can freeze.',
+    engines: 2,
+    gearType: 'wheels-skis',
+    maxSpeed: 78,
+    thrust: 8.6,
+    stallSpeed: 29,
+    rotateSpeed: 33,
+    rollRate: 1.0,
+    pitchRate: 0.52,
+    fuelCapacity: 160,
+    fuelBurn: 0.62,
+    cargoKg: 950,
+    wingspan: 15,
+    bodyColor: '#2e8f86',
+    accentColor: '#f2c14e',
+    trimColor: '#eafaf6',
+    reliability: 0.86,
+  },
+  {
+    id: 'narwhal',
+    name: 'NARWHAL N-3',
+    kind: 'high-wing floatplane',
+    blurb: 'Pontoons for the fjord, a glass nose for spotting whales and lost kayaks alike.',
+    engines: 1,
+    gearType: 'floats',
+    maxSpeed: 68,
+    thrust: 7.9,
+    stallSpeed: 26,
+    rotateSpeed: 30,
+    rollRate: 1.1,
+    pitchRate: 0.57,
+    fuelCapacity: 120,
+    fuelBurn: 0.5,
+    cargoKg: 540,
+    wingspan: 13,
+    bodyColor: '#3a6fd8',
+    accentColor: '#eef4ff',
+    trimColor: '#ffd166',
+    reliability: 0.88,
+  },
+  {
+    id: 'gyrfalcon',
+    name: 'GYRFALCON G-4',
+    kind: 'small jet freighter',
+    blurb: 'A dart with a cargo door. Fast, thirsty, and unforgiving below ninety knots.',
+    engines: 2,
+    gearType: 'wheels',
+    maxSpeed: 118,
+    thrust: 11.5,
+    stallSpeed: 42,
+    rotateSpeed: 47,
+    rollRate: 1.45,
+    pitchRate: 0.7,
+    fuelCapacity: 210,
+    fuelBurn: 1.25,
+    cargoKg: 780,
+    wingspan: 12,
+    bodyColor: '#c8ccd6',
+    accentColor: '#7a2ea0',
+    trimColor: '#2b2f3a',
+    reliability: 0.8,
+  },
+];
+
+export function aircraftById(id) {
+  return AIRCRAFT.find((a) => a.id === id) || AIRCRAFT[1];
+}
+
+// Five named strips. headingDeg is the runway direction you take off toward;
+// length is metres of packed snow (or ice) with amber edge lamps.
+export const STRIPS = [
+  {
+    id: 'aurora',
+    name: 'AURORA FIELD',
+    runway: '27',
+    x: 0,
+    z: 0,
+    headingDeg: 270,
+    length: 900,
+    village: 'Aurora Field depot',
+    houses: 26,
+    note: 'Home base. Hangar, fuel bowser, and the kettle is always on.',
+  },
+  {
+    id: 'qilaq',
+    name: 'QILAQ BAY',
+    runway: '09',
+    x: -3000,
+    z: -2100,
+    headingDeg: 90,
+    length: 720,
+    village: 'Qilaq fishing village',
+    houses: 34,
+    note: 'Herring boats, drying racks, one very proud lighthouse keeper.',
+  },
+  {
+    id: 'sermit',
+    name: 'SERMIT FJORD',
+    runway: '18',
+    x: 2100,
+    z: -2900,
+    headingDeg: 180,
+    length: 680,
+    village: 'Sermit fjord hamlet',
+    houses: 18,
+    note: 'A shelf of snow above black water. Mind the crosswind off the glacier.',
+  },
+  {
+    id: 'kangeq',
+    name: 'KANGEQ ICE',
+    runway: '04',
+    x: 3400,
+    z: 2300,
+    headingDeg: 40,
+    length: 800,
+    village: 'Kangeq research camp',
+    houses: 12,
+    note: 'Scientists, sled dogs, and a runway scraped into the sea ice.',
+  },
+  {
+    id: 'tupilak',
+    name: 'TUPILAK POINT',
+    runway: '13',
+    x: -3600,
+    z: 2700,
+    headingDeg: 130,
+    length: 640,
+    village: 'Tupilak point settlement',
+    houses: 21,
+    note: 'The last lamps before the open polar night. Short strip, long shadows.',
+  },
+];
+
+export function stripById(id) {
+  return STRIPS.find((s) => s.id === id) || STRIPS[0];
+}
+
+// Weather presets: wind blows FROM windFromDeg at windKt, gusts add a
+// breathing ±gustKt, snow/fog are 0..1 visibility thieves.
+export const WEATHER = {
+  calm: { label: 'Calm dawn', windFromDeg: 300, windKt: 4, gustKt: 2, snow: 0.08, fog: 0.05 },
+  breeze: { label: 'Fjord breeze', windFromDeg: 240, windKt: 11, gustKt: 6, snow: 0.2, fog: 0.12 },
+  gale: { label: 'Katabatic gale', windFromDeg: 20, windKt: 24, gustKt: 14, snow: 0.45, fog: 0.2 },
+  whiteout: { label: 'Whiteout', windFromDeg: 150, windKt: 16, gustKt: 9, snow: 0.9, fog: 0.55 },
+  clear: { label: 'Aurora clear', windFromDeg: 330, windKt: 6, gustKt: 3, snow: 0.0, fog: 0.0 },
+};
